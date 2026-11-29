@@ -92,4 +92,4 @@ function codedError(code, message) {
   return Object.assign(new Error(message), { code });
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main().then(() => process.exit(0)); // ponytail: CI runner no salía solo tras PASS; cleanup ya corrió en finally
