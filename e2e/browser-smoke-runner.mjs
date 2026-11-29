@@ -42,7 +42,7 @@ export function cdpUrlFromDevToolsActivePort(contents) {
 
 async function main() {
   const profileDir = await mkdtemp(path.join(tmpdir(), 'nexari-chrome-'));
-  const chrome = spawn(chromeBin, chromeArguments(profileDir), { stdio: ['ignore', 'pipe', 'pipe'] });
+  const chrome = spawn(chromeBin, chromeArguments(profileDir), { detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
   let chromeOutput = '';
   chrome.stdout.on('data', (chunk) => { chromeOutput += chunk; });
   chrome.stderr.on('data', (chunk) => { chromeOutput += chunk; });

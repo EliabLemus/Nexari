@@ -5,13 +5,17 @@ export async function terminateChild(child, { graceMs = 5_000 } = {}) {
   if (child.exitCode != null || child.signalCode != null) return;
 
   const exited = once(child, 'exit');
-  if (!child.kill('SIGTERM')) return;
+  // ponytail: npm/sh no reenvía señales al árbol; matar el grupo completo si existe
+  let killed = false;
+  try { process.kill(-child.pid, 'SIGTERM'); killed = true; } catch {}
+  if (!killed && !child.kill('SIGTERM')) return;
   const exitedInGrace = await Promise.race([
     exited.then(() => true),
     new Promise((resolve) => setTimeout(() => resolve(false), graceMs)),
   ]);
   if (exitedInGrace) return;
 
-  if (!child.kill('SIGKILL')) return;
+  try { process.kill(-child.pid, 'SIGKILL'); } catch {}
+  child.kill('SIGKILL');
   await exited;
 }

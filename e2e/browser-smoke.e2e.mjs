@@ -14,10 +14,12 @@ if (parsedCdpUrl.protocol !== 'http:' || parsedCdpUrl.hostname !== '127.0.0.1') 
 const labUrl = 'http://127.0.0.1:4174';
 const nonIsolatedLabUrl = 'http://127.0.0.1:4175';
 const preview = spawn('npm', ['run', 'preview', '--', '--port', '4174'], {
+  detached: true,
   cwd: new URL('../labs/browser-smoke/', import.meta.url),
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 const nonIsolatedPreview = spawn('npm', ['run', 'preview', '--', '--port', '4175'], {
+  detached: true,
   cwd: new URL('../labs/browser-smoke/', import.meta.url),
   env: { ...process.env, NEXARI_LAB_ISOLATION: 'off' },
   stdio: ['ignore', 'pipe', 'pipe'],
