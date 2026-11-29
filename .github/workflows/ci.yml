@@ -97,8 +97,6 @@ jobs:
         run: pnpm run test:browser-lab
         env:
           NEXARI_CHROME_BIN: /usr/bin/google-chrome-stable
-        env:
-          NEXARI_CHROME_BIN: /usr/bin/google-chrome
 
   runtime-toolchain-readiness:
     runs-on: ubuntu-latest
